@@ -1,0 +1,11 @@
+services:
+  playwright-mcp:
+    build: .
+    image: playwright-mcp:local
+    container_name: playwright-mcp
+    ports:
+      - "18931:8931"
+    environment:
+      MCP_PORT: 8931
+      MCP_BROWSER: chromium
+      MCP_HEADLESS: 1

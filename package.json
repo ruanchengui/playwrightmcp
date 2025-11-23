@@ -1,0 +1,17 @@
+{
+  "name": "playwrightmcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dockerized Playwright MCP server",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node ./scripts/start.mjs",
+    "start:local": "node ./scripts/start.mjs"
+  },
+  "dependencies": {
+    "@playwright/mcp": "latest"
+  }
+}
