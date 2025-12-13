@@ -2,14 +2,15 @@ import { spawn } from 'node:child_process';
 
 const host = process.env.MCP_HOST || '0.0.0.0';
 const port = process.env.MCP_PORT || '18931';
+const allowedHosts = process.env.MCP_ALLOWED_HOSTS || '*';
 const browser = process.env.MCP_BROWSER || 'chromium';
 const headlessEnv = process.env.MCP_HEADLESS ?? '1';
 const headless = headlessEnv !== '0' && headlessEnv !== 'false';
 
-const args = ['@playwright/mcp', '--host', host, '--port', port, '--browser', browser];
+const args = ['@playwright/mcp', '--host', host, '--port', port, '--browser', browser, '--allowed-hosts', allowedHosts];
 if (headless) args.push('--headless');
 
-console.log(`[mcp] starting: host=${host}, port=${port}, browser=${browser}, headless=${headless}`);
+console.log(`[mcp] starting: host=${host}, port=${port}, browser=${browser}, headless=${headless}, allowedHosts=${allowedHosts}`);
 
 const child = spawn('npx', args, { stdio: 'inherit', shell: false });
 child.on('exit', (code) => process.exit(code ?? 0));
