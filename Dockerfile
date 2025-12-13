@@ -1,5 +1,5 @@
 # 基于 Playwright 官方镜像，内置 Chromium 等浏览器与依赖
-FROM mcr.microsoft.com/playwright:v1.47.0-jammy
+FROM mcr.microsoft.com/playwright:v1.48.0-jammy
 
 WORKDIR /app
 

@@ -12,6 +12,6 @@
     "start:local": "node ./scripts/start.mjs"
   },
   "dependencies": {
-    "@playwright/mcp": "latest"
+    "@playwright/mcp": "v0.0.51"
   }
 }
