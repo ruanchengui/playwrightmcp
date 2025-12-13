@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 
 const host = process.env.MCP_HOST || '0.0.0.0';
-const port = process.env.MCP_PORT || '8931';
+const port = process.env.MCP_PORT || '18931';
 const browser = process.env.MCP_BROWSER || 'chromium';
 const headlessEnv = process.env.MCP_HEADLESS ?? '1';
 const headless = headlessEnv !== '0' && headlessEnv !== 'false';
