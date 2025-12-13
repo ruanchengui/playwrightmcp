@@ -53,11 +53,37 @@ npm run start
 # 可选环境变量：MCP_PORT、MCP_BROWSER、MCP_HEADLESS（1 表示无头，0 表示有头）
 ```
 
+### 并发/多实例运行
+
+如果需要在同一主机或容器同时运行多个 MCP，或者遇到如下错误：
+
+```
+Error: Browser is already in use for /ms-playwright/mcp-chromium, use --isolated to run multiple instances of the same browser
+```
+
+请开启隔离模式：
+
+- 通过环境变量：`MCP_ISOLATED=1`
+- 或在命令行添加参数：`--isolated`
+
+示例（Linux）：
+
+```bash
+MCP_ISOLATED=1 MCP_PORT=18931 MCP_BROWSER=chromium MCP_HEADLESS=1 npm run start
+```
+
+示例（Windows PowerShell）：
+
+```powershell
+$env:MCP_ISOLATED=1; $env:MCP_PORT=18931; $env:MCP_BROWSER='chromium'; $env:MCP_HEADLESS=1; npm run start
+```
+
 ## 环境变量
 
 - `MCP_PORT`：MCP 服务端口，默认 `8931`
 - `MCP_BROWSER`：浏览器类型，默认 `chromium`（也可用 `firefox`、`webkit`）
 - `MCP_HEADLESS`：`1` 无头（默认），`0` 有头
+- `MCP_ISOLATED`：`1` 启用隔离模式（允许同一浏览器多实例并行），默认关闭
 
 ## 镜像说明
 
